@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 Assistente Pessoal de IA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 Assistente Pessoal de IA</h1>
+            <p>Seu assistente virtual inteligente</p>
+        </header>
+
+        <main>
+            <!-- Área de exibição da IA (imagem/vídeo) -->
+            <div class="ai-display">
+                <div class="ai-avatar">
+                    <img id="ai-image" src="placeholder-avatar.png" alt="Avatar da IA" style="display: none;">
+                    <video id="ai-video" controls style="display: none;">
+                        <source src="" type="video/mp4">
+                        Seu navegador não suporta vídeo.
+                    </video>
+                    <div id="ai-placeholder" class="placeholder">
+                        <div class="avatar-icon">🤖</div>
+                        <p>Carregue uma imagem ou vídeo para personalizar seu assistente</p>
+                    </div>
+                </div>
+                
+                <!-- Controles de mídia -->
+                <div class="media-controls">
+                    <input type="file" id="image-upload" accept="image/*" style="display: none;">
+                    <input type="file" id="video-upload" accept="video/*" style="display: none;">
+                    <input type="file" id="audio-upload" accept="audio/*" style="display: none;">
+                    
+                    <button onclick="document.getElementById('image-upload').click()">📷 Carregar Imagem</button>
+                    <button onclick="document.getElementById('video-upload').click()">🎥 Carregar Vídeo</button>
+                    <button onclick="document.getElementById('audio-upload').click()">🎵 Carregar Áudio</button>
+                </div>
+            </div>
+
+            <!-- Área de conversa -->
+            <div class="chat-container">
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message ai-message">
+                        <div class="message-content">
+                            <strong>🤖 Assistente IA:</strong> Olá! Como posso ajudá-lo hoje?
+                        </div>
+                        <div class="message-time"></div>
+                    </div>
+                </div>
+
+                <!-- Área de entrada -->
+                <div class="chat-input-container">
+                    <div class="input-group">
+                        <input type="text" id="user-input" placeholder="Digite sua mensagem aqui..." maxlength="500">
+                        <button id="send-button" onclick="sendMessage()">Enviar</button>
+                    </div>
+                    <div class="input-info">
+                        <small>Experimente: "olá", "qual a temperatura?", "quanto é 2 + 3?", "leia: seu texto aqui"</small>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Status da conexão -->
+        <div class="status-bar">
+            <span id="connection-status">🟢 Conectado</span>
+            <span id="ai-status">IA: Online</span>
+        </div>
+    </div>
+
+    <!-- Elemento de áudio para reprodução -->
+    <audio id="ai-audio" style="display: none;"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
